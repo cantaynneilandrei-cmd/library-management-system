@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Details | FindMe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <h2>📇 FindMe</h2>
+    <span>Contact Management System</span>
+</header>
+
+<main class="container">
+    <section class="card">
+        <h1>Contact Details</h1>
+
+        <div class="details">
+            <p><strong>First Name:</strong> {{ contact['first_name'] or 'Not provided' }}</p>
+            <p><strong>Last Name:</strong> {{ contact['last_name'] or 'Not provided' }}</p>
+            <p><strong>Home Address:</strong> {{ contact['home_address'] or 'Not provided' }}</p>
+            <p><strong>Contact Number:</strong> {{ contact['contact_number'] or 'Not provided' }}</p>
+        </div>
+
+        <a href="{{ url_for('edit', id=contact['id']) }}" class="action-link">Edit Contact</a>
+        <a href="{{ url_for('home') }}" class="cancel-link">Back to Contacts</a>
+    </section>
+</main>
+
+</body>
+</html>

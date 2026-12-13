@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindMe | Contact Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <h2>📇 FindMe</h2>
+    <span>Contact Management System</span>
+</header>
+
+<main class="container">
+
+    <section class="page-heading">
+        <h1>My Contacts</h1>
+        <p>Keep your important contacts organized in one place.</p>
+    </section>
+
+    <div class="stats-card">
+        <h2>{{ contacts|length }}</h2>
+        <p>Contacts Found</p>
+    </div>
+
+    <section class="card">
+        <h2>Add New Contact</h2>
+
+        <form action="{{ url_for('add') }}" method="POST">
+            <input type="text" name="first_name"
+                   placeholder="First Name" required>
+
+            <input type="text" name="last_name"
+                   placeholder="Last Name" required>
+
+            <input type="text" name="home_address"
+                   placeholder="Home Address">
+
+            <input type="text" name="contact_number"
+                   placeholder="Contact Number">
+
+            <button type="submit">+ Add Contact</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Contact List</h2>
+
+        <form action="{{ url_for('home') }}" method="GET" class="search-form">
+            <input type="text" name="search"
+                   placeholder="Search by name, address, or number..."
+                   value="{{ search }}">
+            <button type="submit">Search</button>
+        </form>
+
+        {% if contacts %}
+            <div class="contact-list">
+                {% for contact in contacts %}
+                    <div class="contact-item">
+                        <div class="contact-info">
+                            <h3>
+                                {{ contact['first_name'] or '' }}
+                                {{ contact['last_name'] or '' }}
+                            </h3>
+                            <p>📍 {{ contact['home_address'] or 'No address provided' }}</p>
+                            <p>📞 {{ contact['contact_number'] or 'No number provided' }}</p>
+                        </div>
+
+                        <div class="contact-actions">
+                            <a href="{{ url_for('view', id=contact['id']) }}">View</a>
+                            <a href="{{ url_for('edit', id=contact['id']) }}">Edit</a>
+
+                            <form action="{{ url_for('delete', id=contact['id']) }}"
+                                  method="POST"
+                                  onsubmit="return confirm('Delete this contact?');">
+                                <button type="submit" class="delete-btn">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-message">No contacts found. Add a new contact to get started!</p>
+        {% endif %}
+    </section>
+
+</main>
+
+</body>
+</html>
