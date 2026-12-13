@@ -12,7 +12,8 @@ body {
 
 .navbar {
     background: white;
-    padding: 18px 8%;
+    padding: 25px 8%;
+    min-height: 170px;
     display: flex;
     justify-content: space-between;
     align-items: center;
