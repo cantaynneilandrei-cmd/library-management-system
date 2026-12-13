@@ -1,8 +1,17 @@
 
 from flask import Flask, render_template, request, redirect, url_for
 import sqlite3
+import re
 
 app = Flask(__name__)
+
+# Validate first name and last name
+def valid_name(name):
+    return bool(re.fullmatch(r"[^\W\d_]+(?:[ '-][^\W\d_]+)*", name))
+
+# Validate contact number
+def valid_contact_number(number):
+    return bool(re.fullmatch(r"(?:\d{11}|\+\d{12})", number))
 
 # Connect to the database
 def get_db():
@@ -120,6 +129,15 @@ def add():
 
     if not first_name or not last_name:
         return "First name and last name are required.", 400
+
+    if not valid_name(first_name):
+        return "First name must contain letters only.", 400
+
+    if not valid_name(last_name):
+        return "Last name must contain letters only.", 400
+
+    if not valid_contact_number(contact_number):
+        return "Contact number must contain exactly 11 digits or a + followed by 12 digits.", 400
 
     conn = get_db()
 
