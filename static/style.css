@@ -203,3 +203,18 @@ button:hover,
         align-items: stretch;
     }
 }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.website-logo {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.brand h2 {
+    margin: 0;
+}
